@@ -6,6 +6,7 @@
       ./neovim.nix
       ./ssh.nix
       ./git.nix
+      ./bash.nix
     ];
 
   home = {
