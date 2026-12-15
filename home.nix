@@ -10,21 +10,29 @@
 
     packages = with pkgs;
       [
+        # Development
         gdb
         clang-tools
+
+        # System utilities
+        xclip          # X11 clipboard
+        # wl-clipboard # Wayland clipboard
+
+        # Fonts
         nerd-fonts.dejavu-sans-mono
       ];
 
-    file = {
-    };
-
-    sessionVariables = {
-    };
+    # file = {};
+    # sessionVariables = {};
   };
 
-  fonts.fontconfig.enable = true;
+  fonts = {
+    fontconfig.enable = true;
+  };
 
-  services.ssh-agent.enable = true;
+  services = {
+    ssh-agent.enable = true;
+  };
 
   programs = {
     home-manager.enable = true;

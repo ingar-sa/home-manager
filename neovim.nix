@@ -412,6 +412,8 @@ in
       -- New vertical splits open on the right (and take focus)
       vim.opt.splitright = true
 
+      vim.opt.clipboard = "unnamedplus"
+
       vim.opt.nu = true
       vim.opt.relativenumber = true
       vim.opt.tabstop = 4
