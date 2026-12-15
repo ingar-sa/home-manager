@@ -1,13 +1,7 @@
 { config, pkgs, ... }:
 
 {
-  imports =
-    [
-      ./neovim.nix
-      ./ssh.nix
-      ./git.nix
-      ./bash.nix
-    ];
+  imports = [ ./neovim.nix ];
 
   home = {
     username = "ingarsa";
@@ -16,14 +10,28 @@
 
     packages = with pkgs;
       [
+        # Development
         gdb
+        clang-tools
+
+        # System utilities
+        xclip          # X11 clipboard
+        # wl-clipboard # Wayland clipboard
+
+        # Fonts
+        nerd-fonts.dejavu-sans-mono
       ];
 
-    file = {
-    };
+    # file = {};
+    # sessionVariables = {};
+  };
 
-    sessionVariables = {
-    };
+  fonts = {
+    fontconfig.enable = true;
+  };
+
+  services = {
+    ssh-agent.enable = true;
   };
 
   programs = {
@@ -33,6 +41,42 @@
     fd.enable = true;
     fzf.enable = true;
     ripgrep-all.enable = true;
-    lazygit.enable = true;
+    bash.enable = true;
+
+    git = {
+      enable = true;
+      settings.user.name = "Ingar S. Asheim";
+      settings.user.email = "isa@applica.no";
+    };
+
+    lazygit = {
+      enable = true;
+      settings.gui.nerdFontsVersion = "3";
+    };
+
+    ssh = {
+      enable = true;
+      enableDefaultConfig = false;
+
+      settings = {
+        "github.com" = {
+          IdentityFile = "~/.ssh/id_ecdsa";
+          IdentitiesOnly = true;
+        };
+
+        "*" = {
+          ForwardAgent = false;
+          AddKeysToAgent = "no";
+          Compression = false;
+          ServerAliveInterval = 0;
+          ServerAliveCountMax = 3;
+          HashKnownHosts = false;
+          UserKnownHostsFile = "~/.ssh/known_hosts";
+          ControlMaster = "no";
+          ControlPath = "~/.ssh/master-%r@%n:%p";
+          ControlPersist = "no";
+        };
+      };
+    };
   };
 }
