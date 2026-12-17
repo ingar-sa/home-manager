@@ -4,10 +4,11 @@
   imports = [ /etc/nixos/hardware-configuration.nix ];
 
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
- 
+
   boot = {
     loader.systemd-boot.enable = true;
     loader.efi.canTouchEfiVariables = true;
+    # binfmt.emulatedSystems = [ "aarch64-linux" "riscv64-linux" ];
   };
 
   networking = {
@@ -45,6 +46,7 @@
     extraGroups = [ "networkmanager" "wheel" "libvirtd" ];
   };
 
+  systemd.tmpfiles.rules = [ "L+ /var/lib/qemu/firmware - - - - ${pkgs.qemu}/share/qemu/firmware" ];
   virtualisation = {
       libvirtd.enable = true;
   };
