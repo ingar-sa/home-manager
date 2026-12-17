@@ -16,6 +16,6 @@
 
   users.users."ingarsa" = {
     extraGroups = [ "libvirtd" ];
-    packages = with pkgs; [ qemu_kvm ];
+    packages = [ pkgs.qemu_kvm ];
   };
 }

@@ -5,8 +5,8 @@
     [
       /etc/nixos/hardware-configuration.nix
 
-      ./docker.nix
-      ./vm.nix
+      ./modules/docker.nix
+      ./modules/vm.nix
     ];
 
   users = {
@@ -26,9 +26,9 @@
     settings.experimental-features = [ "nix-command" "flakes" ];
   };
 
-  nixpkgs = {
-    config.allowUnfree = true;
-  };
+  # nixpkgs = {
+  #   config.allowUnfree = true;
+  # };
 
   boot = {
     loader.systemd-boot.enable = true;
