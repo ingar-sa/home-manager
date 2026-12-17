@@ -42,7 +42,17 @@
     fd.enable = true;
     fzf.enable = true;
     ripgrep-all.enable = true;
-    bash.enable = true;
+
+    bash = {
+      enable = true;
+      shellAliases = {
+        confvim = "cd ~/.config/home-manager && nvim neovim.nix && cd -";
+        confhome = "cd ~/.config/home-manager && nvim home.nix && cd -";
+        confnix = "cd ~/.config/home-manager && nvim configuration.nix && cd -";
+        rebuildhome = "home-manager switch --flake ~/.config/home-manager";
+        rebuildnix = "nixos-rebuild switch --sudo";
+      };
+    };
 
     git = {
       enable = true;

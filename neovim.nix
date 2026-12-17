@@ -376,6 +376,7 @@ in
 
       vim.keymap.set("n", "<leader>S", [[:%s/\<<C-r><C-w>\>/<C-r><C-w>/gI<Left><Left><Left>]])
       vim.keymap.set("n", "<leader>s", [[:s/\<<C-r><C-w>\>/<C-r><C-w>/gI<Left><Left><Left>]])
+
       vim.keymap.set("i", "<C-b>", "<C-\\><C-O>db", { noremap = true })
       vim.keymap.set("i", "<C-f>", "<C-\\><C-O>de", { noremap = true })
 
