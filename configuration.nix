@@ -1,14 +1,38 @@
 { config, pkgs, ... }:
 
 {
-  imports = [ /etc/nixos/hardware-configuration.nix ];
+  imports =
+    [
+      /etc/nixos/hardware-configuration.nix
 
-  nix.settings.experimental-features = [ "nix-command" "flakes" ];
+      ./docker.nix
+      ./vm.nix
+    ];
+
+  users = {
+    users."ingarsa" = {
+      isNormalUser = true;
+      linger = true;
+      description = "Ingar Solveigson Asheim";
+      extraGroups = [ "networkmanager" "wheel" ];
+    };
+  };
+
+  programs = {
+    firefox.enable = true;
+  };
+
+  nix = {
+    settings.experimental-features = [ "nix-command" "flakes" ];
+  };
+
+  nixpkgs = {
+    config.allowUnfree = true;
+  };
 
   boot = {
     loader.systemd-boot.enable = true;
     loader.efi.canTouchEfiVariables = true;
-    # binfmt.emulatedSystems = [ "aarch64-linux" "riscv64-linux" ];
   };
 
   networking = {
@@ -16,56 +40,40 @@
     networkmanager.enable = true;
   };
 
-  time.timeZone = "Europe/Oslo";
-  i18n.defaultLocale = "en_US.UTF-8";
+  time = {
+    timeZone = "Europe/Oslo";
+  };
 
-  services.xserver = {
-    enable = true;
-    displayManager.lightdm.enable = true;
-    desktopManager.xfce.enable = true;
-    xkb = {
-      layout = "us";
-      variant = "";
+  i18n = {
+    defaultLocale = "en_US.UTF-8";
+  };
+
+  security = {
+    rtkit.enable = true;
+  };
+
+  services = {
+    xserver = {
+      enable = true;
+      displayManager.lightdm.enable = true;
+      desktopManager.xfce.enable = true;
+      xkb = {
+        layout = "us";
+        variant = "";
+      };
+    };
+
+    printing.enable = true;
+    pulseaudio.enable = false;
+    pipewire = {
+      enable = true;
+      alsa.enable = true;
+      alsa.support32Bit = true;
+      pulse.enable = true;
     };
   };
 
-  services.printing.enable = true;
-
-  services.pulseaudio.enable = false;
-  security.rtkit.enable = true;
-  services.pipewire = {
-    enable = true;
-    alsa.enable = true;
-    alsa.support32Bit = true;
-    pulse.enable = true;
+  system = {
+    stateVersion = "26.11";
   };
-
-  users.users."ingarsa" = {
-    isNormalUser = true;
-    linger = true;
-    description = "Ingar Solveigson Asheim";
-    extraGroups = [ "networkmanager" "wheel" "libvirtd" ];
-  };
-
-  systemd.tmpfiles.rules = [ "L+ /var/lib/qemu/firmware - - - - ${pkgs.qemu}/share/qemu/firmware" ];
-  virtualisation = {
-      libvirtd.enable = true;
-
-      docker = {
-        enable = false;
-        rootless = {
-          enable = true;
-          setSocketVariable = true;
-        };
-      };
-  };
-
-  nixpkgs.config.allowUnfree = true;
-
-  programs = {
-      firefox.enable = true;
-      virt-manager.enable = true;
-  };
-
-  system.stateVersion = "26.11";
 }

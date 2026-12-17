@@ -13,7 +13,6 @@
         # Development
         gdb
         clang-tools
-        qemu_kvm # Maybe move into project flake
 
         # System utilities
         xclip          # X11 clipboard
