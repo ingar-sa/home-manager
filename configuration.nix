@@ -42,6 +42,7 @@
 
   users.users."ingarsa" = {
     isNormalUser = true;
+    linger = true;
     description = "Ingar Solveigson Asheim";
     extraGroups = [ "networkmanager" "wheel" "libvirtd" ];
   };
@@ -49,6 +50,14 @@
   systemd.tmpfiles.rules = [ "L+ /var/lib/qemu/firmware - - - - ${pkgs.qemu}/share/qemu/firmware" ];
   virtualisation = {
       libvirtd.enable = true;
+
+      docker = {
+        enable = false;
+        rootless = {
+          enable = true;
+          setSocketVariable = true;
+        };
+      };
   };
 
   nixpkgs.config.allowUnfree = true;
